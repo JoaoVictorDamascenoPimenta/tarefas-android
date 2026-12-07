@@ -15,14 +15,14 @@ function Check($etapa) {
 
 Set-Location $PSScriptRoot
 Remove-Item build -Recurse -Force -ErrorAction SilentlyContinue
-New-Item -ItemType Directory build\classes, build\dex | Out-Null
+New-Item -ItemType Directory build\classes, build\dex, build\gen | Out-Null
 
-# 1) Manifesto + recursos (icone e tema) -> APK parcial
+# 1) Manifesto + recursos (icone, tema, widget) -> APK parcial e R.java (ids dos recursos)
 & "$bt\aapt2.exe" compile --dir res -o build\res.zip; Check 'aapt2 compile'
-& "$bt\aapt2.exe" link -I $jar --manifest AndroidManifest.xml -o build\app.apk build\res.zip; Check 'aapt2 link'
+& "$bt\aapt2.exe" link -I $jar --manifest AndroidManifest.xml --java build\gen -o build\app.apk build\res.zip; Check 'aapt2 link'
 
 # 2) Java -> .class
-$fontes = (Get-ChildItem src -Recurse -Filter *.java).FullName
+$fontes = (Get-ChildItem src, build\gen -Recurse -Filter *.java).FullName
 & "$jdk\javac.exe" -source 8 -target 8 -Xlint:-options -encoding UTF-8 -bootclasspath $jar -d build\classes $fontes; Check 'javac'
 
 # 3) .class -> classes.dex, encolhido e otimizado pelo R8
