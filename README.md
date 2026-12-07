@@ -4,6 +4,9 @@ Lista de tarefas para Android feita para ser o mais leve possível: **APK de ~12
 apenas APIs do próprio Android (sem AndroidX, sem Kotlin, sem bibliotecas e sem Gradle).
 Aberto, usa ~19 MB de RAM (PSS medido no Galaxy S6 com LineageOS 19.1).
 
+**Baixar:** o APK assinado está em [Releases](https://github.com/JoaoVictorDamascenoPimenta/tarefas-android/releases/latest).
+No celular, abra o arquivo e permita a instalação quando o Android pedir.
+
 ## Como usar
 
 - Digite em **Nova tarefa** e toque em **+** ou no Enter do teclado (o teclado fica aberto para a próxima).
