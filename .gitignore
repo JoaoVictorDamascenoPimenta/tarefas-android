@@ -1,0 +1,8 @@
+# Gerados pelo build.ps1
+build/
+*.apk
+*.idsig
+
+# Chave de assinatura: nunca versionar (faça backup dela fora do git)
+*.jks
+*.keystore
